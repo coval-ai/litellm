@@ -141,7 +141,7 @@ semantic-router = [
     "semantic-router>=0.1.15,<1.0; python_version < '3.14'",
     "aurelio-sdk>=0.0.19,<1.0; python_version < '3.14'",
 ]
-mlflow = ["mlflow>=3.17.2,<4.0"]
+mlflow = ["mlflow>=3.18.0,<4.0"]
 grpc = [
     # First release whose bundled roots.pem drops the compromised eMudhra roots, ahead of the 30-day cutoff
     "grpcio==1.84.1",
@@ -383,10 +383,6 @@ boto3 = "2026-10-21T19:31:00Z"
 botocore = "2026-10-21T19:31:00Z"
 # TODO: remove after 2026-10-25, once brotli 1.2.1 (CVE-2026-111497) clears the 3-day window
 brotli = "2026-10-22T14:01:00Z"
-# TODO: ryan, remove after 2026-10-24, once mlflow 3.17.2 (GHSA-wqmh-qccw-pqwf) clears the 3-day window
-mlflow = "2026-10-21T03:00:00Z"
-mlflow-skinny = "2026-10-21T03:00:00Z"
-mlflow-tracing = "2026-10-21T03:00:00Z"
 
 [tool.uv.sources]
 litellm-proxy-extras = { workspace = true }
