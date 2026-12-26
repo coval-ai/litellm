@@ -4,7 +4,7 @@ from collections.abc import Collection, Mapping
 from types import MappingProxyType, UnionType
 from typing import Annotated, Any, Final, Literal, Union, get_args, get_origin
 
-import orjson
+import meteorjson
 from fastapi import Request, UploadFile, status
 from pydantic import TypeAdapter
 from starlette._utils import get_route_path
@@ -165,10 +165,10 @@ def coerce_numeric_form_fields(
 def _parse_binary_body(body: bytes) -> dict:
     """JSON sent under a binary content type still parses; real binary (protobuf) carries no params -> {}."""
     try:
-        parsed: Final = _DECODED_JSON.validate_python(orjson.loads(body))
+        parsed: Final = _DECODED_JSON.validate_python(meteorjson.loads(body))
         if isinstance(parsed, dict):
             return parsed
-    except orjson.JSONDecodeError:
+    except meteorjson.JSONDecodeError:
         pass
     return {}
 
@@ -273,8 +273,8 @@ async def read_request_body(request: Request | None) -> dict:
                 parsed_body = {}
             else:
                 try:
-                    parsed_body = dict(_JSON_REQUEST_BODY.validate_python(orjson.loads(body)))
-                except orjson.JSONDecodeError as e:
+                    parsed_body = dict(_JSON_REQUEST_BODY.validate_python(meteorjson.loads(body)))
+                except meteorjson.JSONDecodeError as e:
                     # The surrogate-repair fallback below runs two full-body re.sub
                     # passes, which block the event loop on multi-MB malformed bodies.
                     # Above the configured size, skip the repair and raise the 400 now.
@@ -315,7 +315,7 @@ async def read_request_body(request: Request | None) -> dict:
         safe_set_request_parsed_body(request=request, parsed_body=parsed_body)
         return parsed_body
 
-    except (json.JSONDecodeError, orjson.JSONDecodeError, ProxyException) as e:
+    except (json.JSONDecodeError, meteorjson.JSONDecodeError, ProxyException) as e:
         # Re-raise ProxyException as-is
         verbose_proxy_logger.error("Invalid JSON payload received: %s", e)
         raise
@@ -421,7 +421,7 @@ def rewrite_request_model(
     )
     safe_set_request_parsed_body(request=request, parsed_body=body)
     request._json = body  # pyright: ignore[reportPrivateUsage]  # Starlette JSON cache
-    request._body = orjson.dumps(body)  # pyright: ignore[reportPrivateUsage]  # Starlette body cache
+    request._body = meteorjson.dumps(body)  # pyright: ignore[reportPrivateUsage]  # Starlette body cache
 
 
 def safe_get_request_headers(request: Request | None) -> dict:

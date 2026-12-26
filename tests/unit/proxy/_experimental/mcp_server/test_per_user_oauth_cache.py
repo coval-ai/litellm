@@ -6,30 +6,22 @@ Unit tests for per-user MCP OAuth token storage:
 - refresh_user_oauth_token (token refresh flow)
 """
 
-import sys
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Optional
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-# Stub out modules that aren't available in the unit-test environment
-# so we can import the targets without a full proxy stack.
-for _mod in ("orjson",):
-    if _mod not in sys.modules:
-        sys.modules[_mod] = MagicMock()
-
-from litellm.proxy._experimental.mcp_server.oauth2_token_cache import (  # noqa: E402
+from litellm.proxy._experimental.mcp_server.oauth2_token_cache import (
     MCPPerUserTokenCache,
     compute_per_user_token_ttl,
     mcp_per_user_token_cache,
 )
-from litellm.types.mcp import MCPAuth, MCPTransport  # noqa: E402
-from litellm.types.mcp_server.mcp_server_manager import MCPServer  # noqa: E402
+from litellm.types.mcp import MCPAuth, MCPTransport
+from litellm.types.mcp_server.mcp_server_manager import MCPServer
 
 
 def _import_validate():
-    """Lazy import to avoid pulling orjson at collection time."""
     from litellm.proxy._experimental.mcp_server.discoverable_endpoints import (
         _validate_token_response,
     )
