@@ -1,11 +1,9 @@
 import json
 from unittest.mock import AsyncMock, MagicMock, patch
 
-import orjson
 import pytest
 from fastapi import Request
 from fastapi.testclient import TestClient
-
 
 from litellm.proxy._experimental.mcp_server.cost_calculator import MCPCostCalculator
 
